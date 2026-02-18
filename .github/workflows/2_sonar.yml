@@ -51,15 +51,15 @@ jobs:
           retention-days: 7     
           if-no-files-found: error 
 
-      - name: Upload to Dependency-Track
-        uses: DependencyTrack/gh-upload-sbom@v3.1.0
-        with:
-          serverHostname: 'api-dt.seliseblocks.com'
-          apiKey: ${{ secrets.DEPENDENCY_TRACK_API_KEY }}
-          projectName: ${{ github.event.repository.name }}
-          projectVersion: ${{ github.ref_name }}
-          bomFilename: 'bom.xml'
-          autoCreate: true
+      # - name: Upload to Dependency-Track
+      #   uses: DependencyTrack/gh-upload-sbom@v3.1.0
+      #   with:
+      #     serverHostname: 'api-dt.seliseblocks.com'
+      #     apiKey: ${{ secrets.DEPENDENCY_TRACK_API_KEY }}
+      #     projectName: ${{ github.event.repository.name }}
+      #     projectVersion: ${{ github.ref_name }}
+      #     bomFilename: 'bom.xml'
+      #     autoCreate: true
 
       - name: Test and coverage
         run: npm run test -- --coverage
